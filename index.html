@@ -1813,19 +1813,70 @@
 
     const DEFAULT_PRODUCTS = [
       {
-        id: 'vis-1', storeId: 'visamo', name: 'Maharaja Kathiyawadi Thali', category: 'Royal Thalis', price: 240, isHot: true, badge: 'Bestseller',
-        description: 'Complete royal platter featuring Sev Tameta, Lasaniya Batata, Bajra Rotla with white butter, Dal-Bhat, Khichdi, Kadhi, 2 Farsan & Kesari Shrikhand.',
-        image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85'
-      },
-      {
-        id: 'vis-2', storeId: 'visamo', name: 'Kesar Pista Nylon Khaman & Khandvi', category: 'Farsan & Starters', price: 80, isHot: false, badge: 'Morning Fresh',
-        description: 'Feather-light steamed gram flour dhokla tempered with mustard seeds, curry leaves, and fresh grated coconut alongside rolled khandvi.',
+        id: 'vis-ganthiya', storeId: 'visamo', name: 'Ganthiya (100 gram)', category: 'Farsan & Starters', price: 50, isHot: true, badge: 'Fresh Farsan',
+        description: 'Chutney & sambharo included.',
         image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85'
       },
       {
-        id: 'vis-3', storeId: 'visamo', name: 'Rajwadi Dry-Fruit Shrikhand (250g)', category: 'Artisanal Sweets', price: 130, isHot: false, badge: 'Chef Special',
-        description: 'Velvety hung-curd dessert slow-whipped with Kashmiri saffron strands, green cardamom, and roasted Californian almonds.',
-        image: 'https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=1000&q=85'
+        id: 'vis-fafda', storeId: 'visamo', name: 'Fafda (100 gram)', category: 'Farsan & Starters', price: 50, isHot: false, badge: 'Crisp Classic',
+        description: 'Chutney & sambharo included.',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-samosa', storeId: 'visamo', name: 'Samosa (1 piece)', category: 'Farsan & Starters', price: 15, isHot: false, badge: 'Hot & Crisp',
+        description: 'Golden crispy pastry filled with spiced potato and green peas, served with chutney.',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-thepla-plate', storeId: 'visamo', name: 'Thepla Plate (3 pieces)', category: 'Farsan & Starters', price: 50, isHot: false, badge: 'Homestyle',
+        description: '3 theplas with dahi and chutney.',
+        image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-1-thepla', storeId: 'visamo', name: '1 Thepla', category: 'Farsan & Starters', price: 10, isHot: false, badge: 'Single Piece',
+        description: 'Freshly roasted soft Gujarati methi thepla.',
+        image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-paubhaji', storeId: 'visamo', name: 'Paubhaji', category: 'Royal Thalis', price: 100, isHot: true, badge: 'Bestseller',
+        description: 'Rich, buttery mashed vegetable bhaji simmered with aromatic spices, served hot with soft pav.',
+        image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1000&q=85',
+        addonSuggestion: {
+          productId: 'vis-masala-pau',
+          prompt: 'Complete your meal with Masala Pau?',
+          label: 'Masala Pau',
+          price: 10
+        }
+      },
+      {
+        id: 'vis-masala-pau', storeId: 'visamo', name: 'Masala Pau', category: 'Farsan & Starters', price: 10, isHot: false, badge: 'Add-On / Side',
+        description: 'Buttered pav tossed on the tawa with signature bhaji masala and fresh coriander.',
+        image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-masala-maggi', storeId: 'visamo', name: 'Masala Maggi', category: 'Farsan & Starters', price: 60, isHot: false, badge: 'Quick Bite',
+        description: 'Hot and flavorful masala noodles cooked with aromatic Indian spices.',
+        image: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-veg-maggi', storeId: 'visamo', name: 'Veg Maggi', category: 'Farsan & Starters', price: 60, isHot: false, badge: 'Garden Veggies',
+        description: 'Classic hot Maggi noodles tossed with fresh crunchy garden vegetables and mild spices.',
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-pulav', storeId: 'visamo', name: 'Pulav', category: 'Royal Thalis', price: 100, isHot: false, badge: 'Aromatic Rice',
+        description: 'Fragrant tawa vegetable pulav cooked with whole spices, green peas, and fresh herbs.',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-vagharelo-rotlo', storeId: 'visamo', name: 'Vagharelo Rotlo', category: 'Royal Thalis', price: 120, isHot: false, badge: 'Kathiyawadi Special',
+        description: 'Traditional bajra rotlo tempered with buttermilk, garlic, curry leaves, and Kathiyawadi spices.',
+        image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'vis-dal-bati', storeId: 'visamo', name: 'Dal Bati', category: 'Royal Thalis', price: 150, isHot: false, badge: 'Chef Special',
+        description: 'Crispy ghee-roasted whole wheat batis served with slow-simmered panchmel dal and chutney.',
+        image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1000&q=85'
       },
       {
         id: 'ked-1', storeId: 'keds-cafe', name: 'Signature Hazelnut Cold Brew', category: 'Cold Brews & Coffee', price: 165, isHot: true, badge: 'Most Ordered',
@@ -1922,10 +1973,10 @@
         landmark: 'Shantinagar Society, Near Highway Char Rasta, Radhanpur 385340',
         paymentMethod: 'UPI Instant Pay',
         items: [
-          { productId: 'vis-1', name: 'Maharaja Kathiyawadi Thali', storeName: 'Visamo', qty: 1, price: 240, subtotal: 240 },
-          { productId: 'vis-3', name: 'Rajwadi Dry-Fruit Shrikhand (250g)', storeName: 'Visamo', qty: 1, price: 130, subtotal: 130 }
+          { productId: 'vis-dal-bati', name: 'Dal Bati', storeName: 'Visamo', qty: 1, price: 150, subtotal: 150 },
+          { productId: 'vis-ganthiya', name: 'Ganthiya (100 gram)', storeName: 'Visamo', qty: 1, price: 50, subtotal: 50 }
         ],
-        bill: { itemTotal: 370, platformFee: 18.5, deliveryFee: 0, grandTotal: 388.5, totalCount: 2 }
+        bill: { itemTotal: 200, platformFee: 10, deliveryFee: 0, grandTotal: 210, totalCount: 2 }
       }
     ];
 
@@ -1952,7 +2003,7 @@
       heroIndex: 0,
       offers: JSON.parse(localStorage.getItem('zatpatgo_offers_v4') || 'null') || DEFAULT_OFFERS,
       stores: JSON.parse(localStorage.getItem('zatpatgo_stores_v3') || 'null') || DEFAULT_STORES,
-      products: JSON.parse(localStorage.getItem('zatpatgo_products_v3') || 'null') || DEFAULT_PRODUCTS,
+      products: JSON.parse(localStorage.getItem('zatpatgo_products_v4') || 'null') || DEFAULT_PRODUCTS,
       cart: JSON.parse(localStorage.getItem('zatpatgo_cart_v2') || '[]'),
       orders: JSON.parse(localStorage.getItem('zatpatgo_orders_v2') || 'null') || SAMPLE_PAST_ORDERS,
       user: JSON.parse(localStorage.getItem('zatpatgo_user_v2') || 'null'),
@@ -2131,7 +2182,7 @@
     function persistCatalog() {
       if (!verifyAdminSession('persist catalog changes')) return;
       localStorage.setItem('zatpatgo_stores_v3', JSON.stringify(state.stores));
-      localStorage.setItem('zatpatgo_products_v3', JSON.stringify(state.products));
+      localStorage.setItem('zatpatgo_products_v4', JSON.stringify(state.products));
     }
     function persistOffers() {
       if (!verifyAdminSession('persist promotional offers')) return;
@@ -2512,6 +2563,12 @@
         const productId = wrapper.dataset.productControl;
         const variant = wrapper.dataset.variant || 'default';
         wrapper.innerHTML = renderQuantityControlHTML(productId, variant);
+      });
+      document.querySelectorAll('[data-addon-badge]').forEach(badge => {
+        const addonId = badge.dataset.addonBadge;
+        const qty = getCartQty(addonId);
+        badge.textContent = qty > 0 ? `• ${qty} in bag` : '';
+        badge.classList.toggle('hidden', qty === 0);
       });
     }
 
@@ -3092,39 +3149,58 @@
         <section class="grid grid-cols-1 desktop:grid-cols-2 gap-4">
           ${filteredProducts.map(product => {
             const isExpanded = !!state.expandedProducts[product.id];
+            const addon = product.addonSuggestion;
+            const addonQty = addon ? getCartQty(addon.productId) : 0;
             return `
-              <article onclick="openProductModal('${product.id}')" class="card-tactile group bg-white rounded-[24px] p-4 border border-brand-hairline shadow-editorial cursor-pointer flex items-center justify-between gap-4 relative overflow-hidden">
-                <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
-                  <div>
-                    ${product.badge ? `
-                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-pastel text-brand-ink text-[10px] font-extrabold tracking-wide mb-1.5">
-                        ${product.badge}
-                      </span>
-                    ` : ''}
-                    <h3 class="font-editorial font-extrabold text-base tablet:text-lg text-brand-ink group-hover:text-brand-green transition-colors leading-snug">
-                      ${product.name}
-                    </h3>
-                    <p data-prod-desc="${product.id}" class="mt-1 text-xs text-brand-muted leading-relaxed ${isExpanded ? '' : 'line-clamp-2'}">
-                      ${product.description}
-                    </p>
-                    <button data-prod-desc-btn="${product.id}" type="button" onclick="toggleProductDescription('${product.id}', event)" class="mt-1 text-[11px] font-bold text-brand-green hover:underline">
-                      ${isExpanded ? 'Less' : 'More'}
+              <article onclick="openProductModal('${product.id}')" class="card-tactile group bg-white rounded-[24px] p-4 border border-brand-hairline shadow-editorial cursor-pointer flex flex-col justify-between gap-3 relative overflow-hidden">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+                    <div>
+                      ${product.badge ? `
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-pastel text-brand-ink text-[10px] font-extrabold tracking-wide mb-1.5">
+                          ${product.badge}
+                        </span>
+                      ` : ''}
+                      <h3 class="font-editorial font-extrabold text-base tablet:text-lg text-brand-ink group-hover:text-brand-green transition-colors leading-snug">
+                        ${product.name}
+                      </h3>
+                      <p data-prod-desc="${product.id}" class="mt-1 text-xs text-brand-muted leading-relaxed ${isExpanded ? '' : 'line-clamp-2'}">
+                        ${product.description}
+                      </p>
+                      <button data-prod-desc-btn="${product.id}" type="button" onclick="toggleProductDescription('${product.id}', event)" class="mt-1 text-[11px] font-bold text-brand-green hover:underline">
+                        ${isExpanded ? 'Less' : 'More'}
+                      </button>
+                    </div>
+
+                    <div class="mt-3 flex items-center gap-2">
+                      <span class="font-editorial font-extrabold text-xl text-brand-ink">${formatCurrency(product.price)}</span>
+                    </div>
+                  </div>
+
+                  <div class="relative w-[112px] h-[112px] tablet:w-[126px] tablet:h-[126px] shrink-0">
+                    <div class="w-full h-full rounded-[20px] overflow-hidden z-img-shell editorial-zoom">
+                      <img src="${product.image}" onerror="this.src='${FALLBACK_FOOD_IMG}'" alt="${escapeAttr(product.name)}" loading="lazy" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 z-10" data-product-control="${product.id}" data-variant="overlay">
+                      ${renderQuantityControlHTML(product.id, 'overlay')}
+                    </div>
+                  </div>
+                </div>
+
+                ${addon ? `
+                  <div onclick="event.stopPropagation()" class="mt-1 pt-2.5 border-t border-brand-hairline flex items-center justify-between gap-2.5 bg-brand-canvas/80 rounded-2xl px-3 py-2">
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-bold text-brand-ink leading-tight">${addon.prompt}</p>
+                      <p class="text-[10px] font-semibold text-brand-muted mt-0.5">
+                        ${addon.label} • +${formatCurrency(addon.price)}
+                        <span data-addon-badge="${addon.productId}" class="text-brand-green font-extrabold ml-1 ${addonQty > 0 ? '' : 'hidden'}">${addonQty > 0 ? `• ${addonQty} in bag` : ''}</span>
+                      </p>
+                    </div>
+                    <button type="button" data-haptic-explicit="true" onclick="addToCart('${addon.productId}', event)" class="h-7 px-3 rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-ink font-editorial font-extrabold text-[11px] tracking-wide shrink-0 shadow-2xs btn-tactile">
+                      + Add
                     </button>
                   </div>
-
-                  <div class="mt-3 flex items-center gap-2">
-                    <span class="font-editorial font-extrabold text-xl text-brand-ink">${formatCurrency(product.price)}</span>
-                  </div>
-                </div>
-
-                <div class="relative w-[112px] h-[112px] tablet:w-[126px] tablet:h-[126px] shrink-0">
-                  <div class="w-full h-full rounded-[20px] overflow-hidden z-img-shell editorial-zoom">
-                    <img src="${product.image}" onerror="this.src='${FALLBACK_FOOD_IMG}'" alt="${escapeAttr(product.name)}" loading="lazy" class="w-full h-full object-cover" />
-                  </div>
-                  <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 z-10" data-product-control="${product.id}" data-variant="overlay">
-                    ${renderQuantityControlHTML(product.id, 'overlay')}
-                  </div>
-                </div>
+                ` : ''}
               </article>
             `;
           }).join('')}
@@ -4335,6 +4411,21 @@
               ${renderQuantityControlHTML(product.id, 'default')}
             </div>
           </div>
+
+          ${product.addonSuggestion ? `
+            <div class="p-3.5 rounded-2xl bg-brand-pastel/70 border border-brand-sage flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-brand-ink">${product.addonSuggestion.prompt}</p>
+                <p class="text-[11px] font-semibold text-brand-muted mt-0.5">
+                  ${product.addonSuggestion.label} • +${formatCurrency(product.addonSuggestion.price)}
+                  <span data-addon-badge="${product.addonSuggestion.productId}" class="text-brand-green font-extrabold ml-1 ${getCartQty(product.addonSuggestion.productId) > 0 ? '' : 'hidden'}">${getCartQty(product.addonSuggestion.productId) > 0 ? `• ${getCartQty(product.addonSuggestion.productId)} in bag` : ''}</span>
+                </p>
+              </div>
+              <button type="button" data-haptic-explicit="true" onclick="addToCart('${product.addonSuggestion.productId}', event)" class="h-8 px-3.5 rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-ink font-editorial font-extrabold text-xs shrink-0 shadow-2xs btn-tactile">
+                + Add
+              </button>
+            </div>
+          ` : ''}
 
           ${related.length > 0 ? `
             <div class="pt-2 space-y-2.5 pb-safe">

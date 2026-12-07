@@ -1839,14 +1839,19 @@
       },
       {
         id: 'vis-paubhaji', storeId: 'visamo', name: 'Paubhaji', category: 'Royal Thalis', price: 100, isHot: true, badge: 'Bestseller',
-        description: 'Rich, buttery mashed vegetable bhaji simmered with aromatic spices, served hot with soft pav.',
+        description: 'Includes rich, buttery mashed vegetable bhaji and regular soft pav.',
         image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1000&q=85',
         addonSuggestion: {
-          productId: 'vis-masala-pau',
-          prompt: 'Complete your meal with Masala Pau?',
-          label: 'Masala Pau',
+          productId: 'vis-extra-pau',
+          prompt: 'Want extra pau with your Paubhaji?',
+          label: 'Extra Pau – ₹10 per piece',
           price: 10
         }
+      },
+      {
+        id: 'vis-extra-pau', storeId: 'visamo', name: 'Extra Pau', category: 'Farsan & Starters', price: 10, isHot: false, isAddonOnly: true, badge: 'Extra Side',
+        description: 'Additional soft butter-toasted pau (₹10 per piece).',
+        image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=1000&q=85'
       },
       {
         id: 'vis-masala-pau', storeId: 'visamo', name: 'Masala Pau', category: 'Farsan & Starters', price: 10, isHot: false, badge: 'Add-On / Side',
@@ -2003,7 +2008,7 @@
       heroIndex: 0,
       offers: JSON.parse(localStorage.getItem('zatpatgo_offers_v4') || 'null') || DEFAULT_OFFERS,
       stores: JSON.parse(localStorage.getItem('zatpatgo_stores_v3') || 'null') || DEFAULT_STORES,
-      products: JSON.parse(localStorage.getItem('zatpatgo_products_v4') || 'null') || DEFAULT_PRODUCTS,
+      products: JSON.parse(localStorage.getItem('zatpatgo_products_v5') || 'null') || DEFAULT_PRODUCTS,
       cart: JSON.parse(localStorage.getItem('zatpatgo_cart_v2') || '[]'),
       orders: JSON.parse(localStorage.getItem('zatpatgo_orders_v2') || 'null') || SAMPLE_PAST_ORDERS,
       user: JSON.parse(localStorage.getItem('zatpatgo_user_v2') || 'null'),
@@ -2182,7 +2187,7 @@
     function persistCatalog() {
       if (!verifyAdminSession('persist catalog changes')) return;
       localStorage.setItem('zatpatgo_stores_v3', JSON.stringify(state.stores));
-      localStorage.setItem('zatpatgo_products_v4', JSON.stringify(state.products));
+      localStorage.setItem('zatpatgo_products_v5', JSON.stringify(state.products));
     }
     function persistOffers() {
       if (!verifyAdminSession('persist promotional offers')) return;
@@ -2564,12 +2569,27 @@
         const variant = wrapper.dataset.variant || 'default';
         wrapper.innerHTML = renderQuantityControlHTML(productId, variant);
       });
+      document.querySelectorAll('[data-addon-control]').forEach(wrapper => {
+        const addonId = wrapper.dataset.addonControl;
+        wrapper.innerHTML = renderAddonQuantityControlHTML(addonId);
+      });
       document.querySelectorAll('[data-addon-badge]').forEach(badge => {
         const addonId = badge.dataset.addonBadge;
         const qty = getCartQty(addonId);
         badge.textContent = qty > 0 ? `• ${qty} in bag` : '';
         badge.classList.toggle('hidden', qty === 0);
       });
+    }
+
+    function renderAddonQuantityControlHTML(productId) {
+      const qty = getCartQty(productId);
+      return `
+        <div onclick="event.stopPropagation()" class="inline-flex items-center h-8 rounded-full ${qty > 0 ? 'bg-brand-ink text-white' : 'bg-white border border-brand-hairline text-brand-ink'} p-0.5 shadow-2xs">
+          <button type="button" data-haptic-explicit="true" ${qty === 0 ? 'disabled' : ''} onclick="updateCartQty('${productId}', -1, event)" aria-label="Decrease Extra Pau quantity" class="w-7 h-7 rounded-full ${qty === 0 ? 'opacity-35 cursor-not-allowed' : 'hover:bg-white/15'} font-extrabold text-sm flex items-center justify-center btn-tactile">−</button>
+          <span class="min-w-[24px] text-center font-editorial font-extrabold text-xs">${qty}</span>
+          <button type="button" data-haptic-explicit="true" onclick="updateCartQty('${productId}', 1, event)" aria-label="Increase Extra Pau quantity" class="w-7 h-7 rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-ink font-extrabold text-sm flex items-center justify-center btn-tactile">+</button>
+        </div>
+      `;
     }
 
     // -----------------------------------------------------------------------
@@ -2706,7 +2726,7 @@
 
     function renderHomeView() {
       const slide = HERO_SLIDES[state.heroIndex] || HERO_SLIDES[0];
-      const hotProducts = state.products.filter(p => p.isHot);
+      const hotProducts = state.products.filter(p => p.isHot && !p.isAddonOnly);
 
       return `
         <div class="pt-3 tablet:pt-6 space-y-8 tablet:space-y-12 animate-fade-up">
@@ -3121,7 +3141,7 @@
     // 9. STORE DETAILS SCREEN (FOLLOWING REFERENCE 1 — IMG_1505 LEFT SCREEN)
     // -----------------------------------------------------------------------
     function renderStoreMenuProductsHTML(store) {
-      const storeProducts = state.products.filter(p => p.storeId === store.id);
+      const storeProducts = state.products.filter(p => p.storeId === store.id && !p.isAddonOnly);
       const q = state.storeSearchQuery.trim().toLowerCase();
       const filteredProducts = storeProducts.filter(p => {
         const matchesCat = state.activeStoreCategory === 'All' || p.category === state.activeStoreCategory;
@@ -3192,13 +3212,13 @@
                     <div class="min-w-0">
                       <p class="text-[11px] font-bold text-brand-ink leading-tight">${addon.prompt}</p>
                       <p class="text-[10px] font-semibold text-brand-muted mt-0.5">
-                        ${addon.label} • +${formatCurrency(addon.price)}
+                        ${addon.label}
                         <span data-addon-badge="${addon.productId}" class="text-brand-green font-extrabold ml-1 ${addonQty > 0 ? '' : 'hidden'}">${addonQty > 0 ? `• ${addonQty} in bag` : ''}</span>
                       </p>
                     </div>
-                    <button type="button" data-haptic-explicit="true" onclick="addToCart('${addon.productId}', event)" class="h-7 px-3 rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-ink font-editorial font-extrabold text-[11px] tracking-wide shrink-0 shadow-2xs btn-tactile">
-                      + Add
-                    </button>
+                    <div data-addon-control="${addon.productId}" class="shrink-0">
+                      ${renderAddonQuantityControlHTML(addon.productId)}
+                    </div>
                   </div>
                 ` : ''}
               </article>
@@ -3233,7 +3253,7 @@
 
     function renderStoreDetailView() {
       const store = state.stores.find(s => s.id === state.activeStoreId) || state.stores[0];
-      const storeProducts = state.products.filter(p => p.storeId === store.id);
+      const storeProducts = state.products.filter(p => p.storeId === store.id && !p.isAddonOnly);
       const storeOffers = state.offers.filter(o => o.actionTarget === store.id || o.actionTarget === 'all');
       const storeTabs = ['Menu', 'Info', 'Offers'];
 
@@ -4315,8 +4335,8 @@
         ? state.stores.filter(s => s.name.toLowerCase().includes(q) || s.tagline.toLowerCase().includes(q) || s.categoryTag.toLowerCase().includes(q))
         : state.stores.slice(0, 3);
       const matchedProducts = q
-        ? state.products.filter(p => p.name.toLowerCase().includes(q) || getStoreNameById(p.storeId).toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
-        : state.products.filter(p => p.isHot).slice(0, 4);
+        ? state.products.filter(p => !p.isAddonOnly && (p.name.toLowerCase().includes(q) || getStoreNameById(p.storeId).toLowerCase().includes(q) || p.category.toLowerCase().includes(q)))
+        : state.products.filter(p => p.isHot && !p.isAddonOnly).slice(0, 4);
 
       if (matchedStores.length === 0 && matchedProducts.length === 0) {
         container.innerHTML = `<div class="py-10 text-center text-sm text-brand-muted">No matching dishes or stores found in Radhanpur 385340.</div>`;
@@ -4372,7 +4392,7 @@
       const product = state.products.find(p => p.id === productId);
       if (!product) return;
       const storeName = getStoreNameById(product.storeId);
-      const related = state.products.filter(p => p.storeId === product.storeId && p.id !== product.id).slice(0, 2);
+      const related = state.products.filter(p => p.storeId === product.storeId && p.id !== product.id && !p.isAddonOnly).slice(0, 2);
 
       const modal = document.getElementById('product-modal');
       const card = document.getElementById('product-modal-card');
@@ -4417,13 +4437,13 @@
               <div class="min-w-0">
                 <p class="text-xs font-extrabold text-brand-ink">${product.addonSuggestion.prompt}</p>
                 <p class="text-[11px] font-semibold text-brand-muted mt-0.5">
-                  ${product.addonSuggestion.label} • +${formatCurrency(product.addonSuggestion.price)}
+                  ${product.addonSuggestion.label}
                   <span data-addon-badge="${product.addonSuggestion.productId}" class="text-brand-green font-extrabold ml-1 ${getCartQty(product.addonSuggestion.productId) > 0 ? '' : 'hidden'}">${getCartQty(product.addonSuggestion.productId) > 0 ? `• ${getCartQty(product.addonSuggestion.productId)} in bag` : ''}</span>
                 </p>
               </div>
-              <button type="button" data-haptic-explicit="true" onclick="addToCart('${product.addonSuggestion.productId}', event)" class="h-8 px-3.5 rounded-full bg-brand-lime hover:bg-brand-limeHover text-brand-ink font-editorial font-extrabold text-xs shrink-0 shadow-2xs btn-tactile">
-                + Add
-              </button>
+              <div data-addon-control="${product.addonSuggestion.productId}" class="shrink-0">
+                ${renderAddonQuantityControlHTML(product.addonSuggestion.productId)}
+              </div>
             </div>
           ` : ''}
 

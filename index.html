@@ -2561,33 +2561,33 @@
         : state.stores.filter(s => s.categoryTag === state.homeMoodFilter);
 
       return filteredStores.map(store => `
-        <article onclick="navigateTo('store-detail', { storeId: '${store.id}' })" class="card-tactile group bg-white rounded-[28px] overflow-hidden border border-brand-hairline shadow-editorial cursor-pointer editorial-zoom">
-          <div class="p-3 pb-0">
-            <div class="relative h-48 rounded-[22px] overflow-hidden z-img-shell is-dark-shell">
+        <article onclick="navigateTo('store-detail', { storeId: '${store.id}' })" class="card-tactile group bg-white rounded-[20px] tablet:rounded-[28px] overflow-hidden border border-brand-hairline shadow-editorial cursor-pointer editorial-zoom flex flex-col justify-between min-w-0">
+          <div class="p-2 tablet:p-3 pb-0">
+            <div class="relative h-28 xs:h-32 tablet:h-48 rounded-[15px] tablet:rounded-[22px] overflow-hidden z-img-shell is-dark-shell">
               <img src="${store.heroImage}" onerror="this.src='${FALLBACK_FOOD_IMG}'" alt="${escapeAttr(store.name)}" loading="lazy" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-pastel/95 text-brand-ink text-[10px] font-extrabold uppercase tracking-wider">
+              <span class="absolute top-2 left-2 tablet:top-3 tablet:left-3 px-2 py-0.5 tablet:px-3 tablet:py-1 rounded-full bg-brand-pastel/95 text-brand-ink text-[8px] xs:text-[9px] tablet:text-[10px] font-extrabold uppercase tracking-wide tablet:tracking-wider leading-tight">
                 Free delivery
               </span>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-ink/85 text-brand-lime text-xs font-extrabold">
+              <span class="absolute top-2 right-2 tablet:top-3 tablet:right-3 px-1.5 py-0.5 tablet:px-2.5 tablet:py-1 rounded-full bg-brand-ink/85 text-brand-lime text-[10px] tablet:text-xs font-extrabold leading-tight">
                 ★ ${store.rating}
               </span>
-              <span class="absolute bottom-3 left-3.5 font-editorial font-extrabold text-xl text-white">
+              <span class="absolute bottom-2 left-2.5 right-2.5 tablet:bottom-3 tablet:left-3.5 tablet:right-3.5 font-editorial font-extrabold text-sm xs:text-base tablet:text-xl text-white truncate leading-tight">
                 ${store.name}
               </span>
             </div>
           </div>
 
-          <div class="p-4 flex items-center justify-between gap-3">
+          <div class="p-2.5 xs:p-3 tablet:p-4 flex items-center justify-between gap-1.5 tablet:gap-3">
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-brand-muted truncate">${store.tagline}</p>
-              <div class="flex items-center gap-2 mt-1 text-[11px] font-bold text-brand-ink">
+              <p class="text-[11px] tablet:text-xs font-semibold text-brand-muted truncate">${store.tagline}</p>
+              <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 tablet:gap-x-2 mt-1 text-[10px] tablet:text-[11px] font-bold text-brand-ink">
                 <span>${store.prepTime}</span>
                 <span class="text-brand-hairline">•</span>
                 <span class="text-brand-green">₹0 Delivery</span>
               </div>
             </div>
-            <span class="w-10 h-10 rounded-full bg-brand-pastel group-hover:bg-brand-lime text-brand-ink flex items-center justify-center text-sm font-extrabold transition-colors shrink-0">
+            <span class="w-7 h-7 tablet:w-10 tablet:h-10 rounded-full bg-brand-pastel group-hover:bg-brand-lime text-brand-ink flex items-center justify-center text-xs tablet:text-sm font-extrabold transition-colors shrink-0">
               →
             </span>
           </div>
@@ -2610,7 +2610,7 @@
           }`;
         }
         if (label) {
-          label.className = `text-[11px] tablet:text-xs font-extrabold tracking-tight ${active ? 'text-brand-ink' : 'text-brand-muted'}`;
+          label.className = `text-[11px] tablet:text-xs font-extrabold tracking-tight ${isActive ? 'text-brand-ink' : 'text-brand-muted'}`;
         }
       });
 
@@ -2839,7 +2839,7 @@
               </button>
             </div>
 
-            <div id="home-stores-grid" class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-5">
+            <div id="home-stores-grid" class="grid grid-cols-2 tablet:grid-cols-2 desktop:grid-cols-3 gap-2.5 xs:gap-3 tablet:gap-5">
               ${renderHomeStoresGridHTML()}
             </div>
           </section>
@@ -2903,11 +2903,11 @@
       }
 
       return `
-        <div class="grid grid-cols-2 tablet:grid-cols-3 desktop:grid-cols-4 gap-3 tablet:gap-5">
+        <div class="grid grid-cols-2 tablet:grid-cols-3 desktop:grid-cols-4 gap-2.5 xs:gap-3 tablet:gap-5">
           ${filteredStores.map(store => {
             const dishCount = state.products.filter(p => p.storeId === store.id).length;
             return `
-              <article onclick="navigateTo('store-detail', { storeId: '${store.id}' })" class="card-tactile group bg-white rounded-[20px] tablet:rounded-[24px] overflow-hidden border border-brand-hairline shadow-editorial cursor-pointer editorial-zoom flex flex-col justify-between">
+              <article onclick="navigateTo('store-detail', { storeId: '${store.id}' })" class="card-tactile group bg-white rounded-[20px] tablet:rounded-[24px] overflow-hidden border border-brand-hairline shadow-editorial cursor-pointer editorial-zoom flex flex-col justify-between min-w-0">
                 <div class="p-2 pb-0">
                   <div class="relative h-24 xs:h-28 tablet:h-36 rounded-[15px] tablet:rounded-[18px] overflow-hidden z-img-shell is-dark-shell">
                     <img src="${store.heroImage}" onerror="this.src='${FALLBACK_FOOD_IMG}'" alt="${escapeAttr(store.name)}" loading="lazy" class="w-full h-full object-cover" />
